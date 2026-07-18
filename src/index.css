@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Luxury Gold & Bronze Accents */
+  --color-amber-50: #fcfaf6;
+  --color-amber-100: #f6eedb;
+  --color-amber-200: #ebd6ae;
+  --color-amber-300: #dcba7c;
+  --color-amber-400: #cc9b52;
+  --color-amber-500: #d4af37; /* Royal Bright Gold */
+  --color-amber-600: #b8860b; /* Dark Goldenrod */
+  --color-amber-700: #996515; /* Golden Brown */
+  --color-amber-800: #574013;
+  --color-amber-900: #352608;
+  --color-amber-950: #1b1202;
+
+  --color-orange-50: #fbf6f3;
+  --color-orange-100: #f7e6dc;
+  --color-orange-200: #eccab4;
+  --color-orange-300: #dba17d;
+  --color-orange-400: #c9794e;
+  --color-orange-500: #c15c2a; /* Vibrant Burnt Bronze */
+  --color-orange-600: #9e4318;
+  --color-orange-700: #7b2f0c;
+  --color-orange-800: #51220c;
+  --color-orange-900: #321304;
+  --color-orange-950: #1b0800;
+
+  /* Warm Charcoal & Absolute Obsidian Neutrals */
+  --color-slate-50: #fafaf9;
+  --color-slate-100: #f5f5f4;
+  --color-slate-200: #e7e5e4;
+  --color-slate-300: #d6d3d1;
+  --color-slate-400: #a8a29e;
+  --color-slate-550: #78716c;
+  --color-slate-450: #57534e;
+  --color-slate-800: #1c1917;  /* Obsidian Accent */
+  --color-slate-900: #0c0a09;  /* Pure Obsidian */
+  --color-slate-950: #040403;  /* Void Black */
+}
+
+@layer base {
+  html, body {
+    font-family: 'Outfit', sans-serif;
+    @apply transition-colors duration-500 ease-in-out;
+  }
+  
+  h1, h2, h3, h4, .font-serif-lux {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+
+  body {
+    background-color: #fbfaf8;
+    background-image: 
+      radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.07) 0%, transparent 35%), 
+      radial-gradient(circle at 100% 100%, rgba(193, 92, 42, 0.07) 0%, transparent 35%),
+      radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Animated background shapes behind body */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+    z-index: -10;
+    animation: drift 25s infinite alternate ease-in-out;
+    pointer-events: none;
+  }
+
+  body::before {
+    top: -10%;
+    left: -10%;
+  }
+
+  body::after {
+    bottom: -10%;
+    right: -10%;
+    animation-delay: -10s;
+    background: radial-gradient(circle, rgba(193, 92, 42, 0.04) 0%, transparent 70%);
+  }
+
+  body.dark {
+    background-color: #050403;
+    background-image: 
+      radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 40%), 
+      radial-gradient(circle at 100% 100%, rgba(193, 92, 42, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.04) 0%, transparent 60%);
+  }
+
+  body.dark::before {
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 75%);
+  }
+
+  body.dark::after {
+    background: radial-gradient(circle, rgba(193, 92, 42, 0.06) 0%, transparent 75%);
+  }
+}
+
+@layer components {
+  /* Premium Gold-Lined Glassmorphism Cards */
+  .glass-card {
+    @apply bg-white/70 dark:bg-slate-900/60 border border-slate-200/50 dark:border-slate-800/40 backdrop-blur-xl shadow-lg shadow-amber-500/2 dark:shadow-black/45 rounded-2xl transition-all duration-300 ease-out hover:scale-[1.01] hover:shadow-xl hover:border-amber-500/25 dark:hover:border-amber-500/20;
+  }
+
+  .premium-card {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px 0 rgba(212, 175, 55, 0.03), 0 4px 12px 0 rgba(0, 0, 0, 0.02);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    @apply rounded-3xl;
+  }
+
+  .dark .premium-card {
+    background: rgba(12, 10, 9, 0.65);
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), 0 4px 12px 0 rgba(212, 175, 55, 0.02);
+  }
+
+  .premium-card:hover {
+    border-color: rgba(212, 175, 55, 0.55);
+    transform: translateY(-6px) scale([1.01]);
+    box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.15), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-nav {
+    @apply bg-white/70 dark:bg-slate-950/60 border-b border-slate-200/40 dark:border-slate-800/30 backdrop-blur-xl transition-all duration-300;
+  }
+
+  .glass-input {
+    @apply bg-white/40 dark:bg-slate-900/30 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all duration-300 hover:border-amber-500/40 backdrop-blur-md;
+  }
+
+  /* Badass Golden Buttons with Glow & Hover Grow */
+  .btn-primary {
+    background: linear-gradient(135deg, #d4af37 0%, #c15c2a 100%);
+    position: relative;
+    overflow: hidden;
+    @apply text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 ease-out shadow-lg shadow-amber-500/10 hover:shadow-amber-500/40 hover:scale-[1.04] active:scale-[0.96] cursor-pointer hover:brightness-110 tracking-wide;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent);
+    transform: rotate(30deg);
+    transition: 0.8s;
+    opacity: 0;
+  }
+
+  .btn-primary:hover::after {
+    left: 120%;
+    opacity: 1;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-100/80 hover:bg-slate-200/80 dark:bg-stone-900/60 dark:hover:bg-stone-800/60 text-slate-700 dark:text-stone-200 font-medium px-5 py-2.5 rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.97] cursor-pointer border border-slate-200/30 dark:border-stone-800 backdrop-blur-md;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/90 hover:bg-red-600 text-white font-medium px-5 py-2.5 rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.97] cursor-pointer shadow-lg shadow-red-500/15;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-stone-300/80 dark:bg-stone-800/80 rounded-full hover:bg-stone-400 dark:hover:bg-stone-700 transition-colors duration-300;
+  }
+}
+
+/* Custom CSS Keyframes & Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(10%, 8%) scale(1.1); }
+  100% { transform: translate(-5%, -5%) scale(0.95); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-amber-300 to-orange-500 font-semibold transition-all duration-500;
+}
+
